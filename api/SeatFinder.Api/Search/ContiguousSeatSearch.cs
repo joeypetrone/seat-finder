@@ -13,6 +13,7 @@ public static class ContiguousSeatSearch
     /// them, left to right. Blocks overlap: four open seats give three blocks for a party of two.
     /// </summary>
     /// <param name="rowSeats">The seats of one row, in any order.</param>
+    /// <param name="partySize">How many seats the party needs together; at least 1.</param>
     public static IReadOnlyList<SeatBlock> FindBlocks(IReadOnlyList<ShowingSeat> rowSeats, int partySize)
     {
         if (partySize < 1)
