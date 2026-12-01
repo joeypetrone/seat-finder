@@ -1,5 +1,4 @@
 using SeatFinder.Api.Models;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SeatFinder.Api.Search;
 
