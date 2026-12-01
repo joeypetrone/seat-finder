@@ -16,19 +16,13 @@ public static class ContiguousSeatSearch
     public static IReadOnlyList<SeatBlock> FindBlocks(IReadOnlyList<ShowingSeat> rowSeats, int partySize)
     {
         if (partySize < 1)
-        {
             throw new ArgumentOutOfRangeException(nameof(partySize), "Party size must be at least 1.");
-        }
 
         if (rowSeats.Count == 0)
-        {
             return [];
-        }
 
         if (rowSeats.Select(s => s.Seat.Row).Distinct().Count() > 1)
-        {
             throw new ArgumentException("All seats must be from the same row.", nameof(rowSeats));
-        }
 
         var sortedSeats = rowSeats.OrderBy(s => s.Seat.Number).ToList();
 
