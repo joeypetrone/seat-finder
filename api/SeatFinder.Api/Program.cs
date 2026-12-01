@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.EntityFrameworkCore;
 using SeatFinder.Api.Data;
 using SeatFinder.Api.Providers;
+using SeatFinder.Api.Scoring;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -16,6 +17,15 @@ builder.Services.AddHealthChecks();
 // Tests swap the clock for a fixed date so "not in the past" checks don't drift over time.
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<IShowtimeProvider, MockShowtimeProvider>();
+
+// Scoring falloffs come from appsettings.json. ValidateOnStart checks them as the app starts, so a bad
+// value fails loudly at launch instead of on the first search. The service only does arithmetic with
+// fixed options, so one shared instance is enough.
+builder.Services.AddOptions<ScoringOptions>()
+    .Bind(builder.Configuration.GetSection(ScoringOptions.SectionName))
+    .ValidateDataAnnotations()
+    .ValidateOnStart();
+builder.Services.AddSingleton<SeatScoringService>();
 
 // The connection string lives in user secrets, never in appsettings. It's read when a DbContext is
 // first created rather than at startup, so endpoints that don't touch the database (and the tests,
