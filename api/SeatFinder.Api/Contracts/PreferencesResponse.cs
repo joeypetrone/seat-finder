@@ -6,7 +6,6 @@ public record PreferencesResponse(
     string PreferredRowTo,
     int CenterSeatFrom,
     int CenterSeatTo,
-    bool AvoidAisles,
     int PartySize,
     int SearchRadiusMiles,
     int? HomeTheaterId

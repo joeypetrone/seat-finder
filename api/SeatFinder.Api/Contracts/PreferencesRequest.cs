@@ -18,7 +18,6 @@ public record PreferencesRequest
     [Required] public string? PreferredRowTo { get; init; }
     [Required] public int? CenterSeatFrom { get; init; }
     [Required] public int? CenterSeatTo { get; init; }
-    [Required] public bool? AvoidAisles { get; init; }
     [Required, Range(1, 8)] public int? PartySize { get; init; }
     [Required, Range(1, 50)] public int? SearchRadiusMiles { get; init; }
     public int? HomeTheaterId { get; init; }
