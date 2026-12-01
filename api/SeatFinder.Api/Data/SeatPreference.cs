@@ -17,13 +17,14 @@ public class SeatPreference
     /// <summary>Back-most preferred row, e.g. "J".</summary>
     public string PreferredRowTo { get; set; } = "";
 
-    /// <summary>First seat number of the preferred middle stretch of a row, counted from the left.</summary>
+    /// <summary>
+    /// Left-most seat number of the preferred zone, counted from the left. Named "center" because
+    /// the zone defaults to the middle, but it can sit anywhere in the row.
+    /// </summary>
     public int CenterSeatFrom { get; set; }
 
-    /// <summary>Last seat number of the preferred middle stretch of a row.</summary>
+    /// <summary>Right-most seat number of the preferred zone.</summary>
     public int CenterSeatTo { get; set; }
-
-    public bool AvoidAisles { get; set; }
 
     /// <summary>How many seats together.</summary>
     public int PartySize { get; set; }
@@ -41,7 +42,6 @@ public class SeatPreference
         PreferredRowTo = "H",
         CenterSeatFrom = 7,
         CenterSeatTo = 14,
-        AvoidAisles = false,
         PartySize = 2,
         SearchRadiusMiles = 25,
         HomeTheaterId = null,

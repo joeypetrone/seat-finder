@@ -26,9 +26,6 @@ namespace SeatFinder.Api.Data.Migrations
                     b.Property<int>("Id")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("AvoidAisles")
-                        .HasColumnType("boolean");
-
                     b.Property<int>("CenterSeatFrom")
                         .HasColumnType("integer");
 

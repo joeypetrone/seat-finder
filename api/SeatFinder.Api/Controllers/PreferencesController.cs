@@ -38,7 +38,6 @@ public class PreferencesController(SeatFinderDbContext db, IShowtimeProvider pro
             PreferredRowTo = request.PreferredRowTo!.Trim().ToUpperInvariant(),
             CenterSeatFrom = request.CenterSeatFrom!.Value,
             CenterSeatTo = request.CenterSeatTo!.Value,
-            AvoidAisles = request.AvoidAisles!.Value,
             PartySize = request.PartySize!.Value,
             SearchRadiusMiles = request.SearchRadiusMiles!.Value,
             HomeTheaterId = request.HomeTheaterId,
@@ -80,7 +79,6 @@ public class PreferencesController(SeatFinderDbContext db, IShowtimeProvider pro
         p.PreferredRowTo,
         p.CenterSeatFrom,
         p.CenterSeatTo,
-        p.AvoidAisles,
         p.PartySize,
         p.SearchRadiusMiles,
         p.HomeTheaterId);

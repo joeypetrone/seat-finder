@@ -39,7 +39,6 @@ public class PreferencesEndpointTests : IClassFixture<WebApplicationFactory<Prog
         ["preferredRowTo"] = "J",
         ["centerSeatFrom"] = 7,
         ["centerSeatTo"] = 14,
-        ["avoidAisles"] = true,
         ["partySize"] = 3,
         ["searchRadiusMiles"] = 20,
         ["homeTheaterId"] = 2,
@@ -68,7 +67,7 @@ public class PreferencesEndpointTests : IClassFixture<WebApplicationFactory<Prog
         var get = await client.GetFromJsonAsync<PreferencesResponse>("/preferences");
 
         Assert.Equal(HttpStatusCode.OK, put.StatusCode);
-        Assert.Equal(new PreferencesResponse("E", "J", 7, 14, true, 3, 20, 2), get);
+        Assert.Equal(new PreferencesResponse("E", "J", 7, 14, 3, 20, 2), get);
     }
 
     [Fact]
@@ -127,7 +126,7 @@ public class PreferencesEndpointTests : IClassFixture<WebApplicationFactory<Prog
     [Theory]
     [InlineData("preferredRowFrom")]
     [InlineData("centerSeatTo")]
-    [InlineData("avoidAisles")]
+    [InlineData("centerSeatFrom")]
     [InlineData("partySize")]
     [InlineData("searchRadiusMiles")]
     public async Task Put_MissingField_Returns400NamingTheField(string field)
