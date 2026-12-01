@@ -36,6 +36,7 @@ cd web && npm run lint && npm run build        # lint and type-check the front e
 - **Validate on the back end.** Every endpoint validates its input and returns 400 with details on bad input. The agent's tools validate the arguments Claude sends, the same way.
 - **Agent guardrails.** Caps on tool calls, run time, tokens per run, and runs per day; log the cost of each run.
 - **Comments explain why,** not what the language does.
+- **Braces** on every `if`/`else` and loop body, except a one-line guard clause at the top of a method that only `throw`s or `return`s. A line added later under a brace-less branch would silently run outside it.
 
 ## Layout
 
