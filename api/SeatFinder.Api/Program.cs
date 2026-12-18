@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.ModelBinding.Metadata;
 using Microsoft.EntityFrameworkCore;
 using SeatFinder.Api.Data;
 using SeatFinder.Api.Providers;
+using SeatFinder.Api.Ranking;
 using SeatFinder.Api.Scoring;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,7 @@ builder.Services.AddOptions<ScoringOptions>()
     .ValidateDataAnnotations()
     .ValidateOnStart();
 builder.Services.AddSingleton<SeatScoringService>();
+builder.Services.AddSingleton<ShowingRanker>();
 
 // The connection string lives in user secrets, never in appsettings. It's read when a DbContext is
 // first created rather than at startup, so endpoints that don't touch the database (and the tests,
