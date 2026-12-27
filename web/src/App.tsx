@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react'
+import { PreferencesForm } from './preferences/PreferencesForm'
 
 type ApiStatus = 'checking' | 'healthy' | 'down'
 const statusLabels: Record<ApiStatus, string> = {
@@ -30,6 +31,7 @@ function App() {
     <main>
       <h1>Seat finder</h1>
       <p>API: {statusLabels[status]}</p>
+      <PreferencesForm />
     </main>
   )
 }
