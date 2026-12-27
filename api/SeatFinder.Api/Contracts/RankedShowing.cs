@@ -16,7 +16,9 @@ public record RankedShowing(
     int OpenSeats,
     int TotalSeats,
     double Score,
-    BestSeats BestSeats
+    BestSeats BestSeats,
+    // Null unless the search gave a point to measure from.
+    double? DistanceMiles
 );
 
 /// <summary>The seats to book: one row, seat numbers left to right.</summary>

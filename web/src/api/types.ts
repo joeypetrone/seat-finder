@@ -22,6 +22,7 @@ export type ShowingSummary = {
 export type RankedShowing = ShowingSummary & {
   score: number
   bestSeats: BestSeats
+  distanceMiles: number | null
 }
 
 export type SeatStatus = 'Open' | 'Taken'

@@ -110,6 +110,115 @@ public class RankedShowingsEndpointTests : IClassFixture<WebApplicationFactory<P
         Assert.Contains(problem.Errors.Keys, key => key.Equals(field, StringComparison.OrdinalIgnoreCase));
     }
 
+    private const string OneDay = "/showings/ranked?from=2026-12-01&to=2026-12-01";
+
+    // The Gulch theater's own coordinates: Brentwood is about 8 miles away, Hendersonville 14, Murfreesboro 29.
+    private const string FromTheGulch = OneDay + "&lat=36.1516&lng=-86.7840";
+
+    private async Task<List<RankedShowing>> GetRankedAsync(string url)
+    {
+        var ranked = await _factory.CreateClient().GetFromJsonAsync<List<RankedShowing>>(url);
+        Assert.NotNull(ranked);
+        Assert.NotEmpty(ranked);
+        return ranked;
+    }
+
+    private static int[] TheaterIds(List<RankedShowing> ranked) =>
+        ranked.Select(s => s.TheaterId).Distinct().Order().ToArray();
+
+    [Fact]
+    public async Task Location_KeepsTheatersWithinTheRadius_AndReportsTheDistance()
+    {
+        var ranked = await GetRankedAsync(FromTheGulch + "&radiusMiles=10");
+
+        Assert.Equal([1, 2], TheaterIds(ranked));
+        Assert.All(ranked, s => Assert.Equal(s.TheaterId == 1 ? 0 : 8.2, s.DistanceMiles!.Value, tolerance: 0.1));
+    }
+
+    [Fact]
+    public async Task LocationWithoutRadius_UsesTheSavedRadius()
+    {
+        // Nothing saved, so the default 25 miles: far enough for Hendersonville, not Murfreesboro.
+        var ranked = await GetRankedAsync(FromTheGulch);
+
+        Assert.Equal([1, 2, 3], TheaterIds(ranked));
+    }
+
+    [Fact]
+    public async Task TheaterId_KeepsOnlyThatTheater_WithNoDistance()
+    {
+        var ranked = await GetRankedAsync(OneDay + "&theaterId=4");
+
+        Assert.Equal([4], TheaterIds(ranked));
+        Assert.All(ranked, s => Assert.Null(s.DistanceMiles));
+    }
+
+    [Fact]
+    public async Task NoLocationFilter_IncludesEveryTheater_WithNoDistance()
+    {
+        var ranked = await GetRankedAsync(OneDay);
+
+        Assert.Equal([1, 2, 3, 4], TheaterIds(ranked));
+        Assert.All(ranked, s => Assert.Null(s.DistanceMiles));
+    }
+
+    [Fact]
+    public async Task LocationFarFromEveryTheater_ReturnsAnEmptyList()
+    {
+        // Memphis, about 200 miles from the nearest theater.
+        var ranked = await _factory.CreateClient()
+            .GetFromJsonAsync<List<RankedShowing>>(OneDay + "&lat=35.1495&lng=-90.0490&radiusMiles=50");
+
+        Assert.Empty(ranked!);
+    }
+
+    [Theory]
+    // The mock schedule starts at 13:00, 14:00, 16:15, 17:30, 19:30 and 21:00. Both ends count.
+    [InlineData("&startsAfter=17:30&startsBefore=19:30", new[] { "17:30", "19:30" })]
+    [InlineData("&startsAfter=19:30", new[] { "19:30", "21:00" })]
+    [InlineData("&startsBefore=14:00", new[] { "13:00", "14:00" })]
+    public async Task TimeWindow_KeepsStartsInsideIt(string window, string[] expected)
+    {
+        var ranked = await GetRankedAsync(OneDay + window);
+
+        // StartsAt carries the theater's offset, so its clock time is the local time.
+        Assert.Equal(expected, ranked.Select(s => s.StartsAt.ToString("HH:mm")).Distinct().Order());
+    }
+
+    [Theory]
+    [InlineData("&lat=91&lng=0", "lat")]
+    [InlineData("&lat=NaN&lng=0", "lat")]
+    [InlineData("&lat=north&lng=0", "lat")]
+    [InlineData("&lat=0&lng=-181", "lng")]
+    [InlineData("&lat=36", "lng")]
+    [InlineData("&lat=36&lng=-86&radiusMiles=0", "radiusMiles")]
+    [InlineData("&lat=36&lng=-86&radiusMiles=51", "radiusMiles")]
+    [InlineData("&radiusMiles=10", "radiusMiles")]
+    [InlineData("&theaterId=99", "theaterId")]
+    [InlineData("&lat=36&lng=-86&theaterId=1", "theaterId")]
+    [InlineData("&startsAfter=25:00", "startsAfter")]
+    [InlineData("&startsBefore=evening", "startsBefore")]
+    [InlineData("&startsAfter=21:00&startsBefore=18:00", "startsBefore")]
+    public async Task BadFilter_Returns400NamingTheField(string filter, string field)
+    {
+        var response = await _factory.CreateClient().GetAsync(OneDay + filter);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        Assert.Equal([field], problem!.Errors.Keys);
+    }
+
+    [Fact]
+    public async Task BadRangeAndBadFilter_AreReportedTogether()
+    {
+        var response = await _factory.CreateClient()
+            .GetAsync("/showings/ranked?from=2026-12-05&to=2026-12-04&theaterId=99");
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        var problem = await response.Content.ReadFromJsonAsync<ValidationProblemDetails>();
+        Assert.Equal(["theaterId", "to"], problem!.Errors.Keys.Order());
+    }
+
     private sealed class FixedTimeProvider(DateTimeOffset now) : TimeProvider
     {
         public override DateTimeOffset GetUtcNow() => now;
