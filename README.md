@@ -46,7 +46,8 @@ Tell it your party size, preferred rows, aisle and accessibility needs, and how 
 - [x] Mock showtime provider and database
 - [ ] Contiguous seat search and scoring
 - [x] Ranked showings endpoint with location and time filters
-- [ ] Preferences form, results list, and seat map
+- [x] Preferences form
+- [ ] Results list and seat map
 - [ ] Agent: tools, loop, reports, and UI panel
 - [ ] Static demo export and publish
 
