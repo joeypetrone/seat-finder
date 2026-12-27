@@ -45,7 +45,7 @@ Tell it your party size, preferred rows, aisle and accessibility needs, and how 
 - [x] Domain model: theaters, auditoriums, seats, showings
 - [x] Mock showtime provider and database
 - [ ] Contiguous seat search and scoring
-- [ ] Ranked showings endpoint with a location filter
+- [x] Ranked showings endpoint with location and time filters
 - [ ] Preferences form, results list, and seat map
 - [ ] Agent: tools, loop, reports, and UI panel
 - [ ] Static demo export and publish
