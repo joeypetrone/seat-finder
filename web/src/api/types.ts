@@ -26,3 +26,28 @@ export type RankedShowing = ShowingSummary & {
 }
 
 export type SeatStatus = 'Open' | 'Taken'
+
+export type Preferences = {
+  preferredRowFrom: string
+  preferredRowTo: string
+  centerSeatFrom: number
+  centerSeatTo: number
+  partySize: number
+  searchRadiusMiles: number
+  homeTheaterId: number | null
+}
+
+export type AuditoriumLayout = {
+  id: number
+  name: string
+  rows: string[]
+  seatsPerRow: number
+  aislesAfter: number[]
+}
+
+export type Theater = {
+  id: number
+  name: string
+  address: string
+  auditoriums: AuditoriumLayout[]
+}
