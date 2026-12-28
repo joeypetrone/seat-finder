@@ -3,6 +3,11 @@
   --text: #1f2328;
   --bg: #ffffff;
   --muted: #6b6375;
+  --line: #dce1e6;
+  --seat: #d3d9df;
+  --seat-edge: #9aa5b0;
+  --accent: #0f7a6b;
+  --danger: #b3261e;
 
   font: 16px/1.5 system-ui, 'Segoe UI', Roboto, sans-serif;
   color-scheme: light dark;
@@ -15,6 +20,11 @@
     --text: #f3f4f6;
     --bg: #16171d;
     --muted: #9ca3af;
+    --line: #2a3440;
+    --seat: #35404c;
+    --seat-edge: #5b6875;
+    --accent: #3cc5a8;
+    --danger: #ff8a80;
   }
 }
 
